@@ -1,0 +1,503 @@
+/* =====================================================
+   REINOS MEDIEVAIS - Medieval Strategy Game Styles
+   Dark theme with gold accents
+   ===================================================== */
+
+:root {
+  --bg-darkest:    #1a1208;
+  --bg-dark:       #241b0e;
+  --bg-panel:      #2e2010;
+  --bg-card:       #3a2a14;
+  --bg-card-hover: #4a3520;
+
+  --gold:          #c9a227;
+  --gold-light:    #e8c44a;
+  --gold-dark:     #8a6c12;
+
+  --green-dark:    #1e3a1e;
+  --green:         #2d5a2d;
+  --green-light:   #4a7c4a;
+
+  --brown:         #6b4423;
+  --brown-light:   #9a6b3a;
+
+  --player-color:  #1a5c8a;
+  --player-light:  #2a80bf;
+  --ai1-color:     #8a1a1a;
+  --ai2-color:     #5a1a8a;
+  --ai3-color:     #1a6b3a;
+  --neutral-color: #3a3428;
+
+  --text-light:    #e8d8a0;
+  --text-gold:     #c9a227;
+  --text-dim:      #8a7a50;
+  --text-white:    #f5ead0;
+
+  --border-gold:   1px solid #6a5010;
+  --border-glow:   0 0 8px rgba(201, 162, 39, 0.4);
+
+  --font-title:    'Cinzel', serif;
+  --font-deco:     'Cinzel Decorative', serif;
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-darkest);
+  color: var(--text-light);
+  font-family: var(--font-title);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ---- Header ---- */
+header {
+  background: linear-gradient(180deg, #0d0800 0%, var(--bg-dark) 100%);
+  border-bottom: 2px solid var(--gold-dark);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+.game-title {
+  font-family: var(--font-deco);
+  font-size: 1.5rem;
+  color: var(--gold-light);
+  text-shadow: 0 0 15px rgba(201, 162, 39, 0.6), 2px 2px 4px #000;
+  letter-spacing: 2px;
+}
+
+.header-info {
+  display: flex;
+  gap: 24px;
+  font-size: 0.95rem;
+  color: var(--text-gold);
+}
+
+.header-info span {
+  background: var(--bg-card);
+  border: var(--border-gold);
+  padding: 4px 14px;
+  border-radius: 4px;
+}
+
+/* ---- Main Layout ---- */
+.game-layout {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+/* ---- Map Section ---- */
+.map-section {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  width: min(560px, 100%);
+}
+
+/* ---- Territory Cells ---- */
+.territory {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  text-align: center;
+  padding: 4px 2px;
+  transition: all 0.18s ease;
+  position: relative;
+  user-select: none;
+  min-width: 70px;
+  min-height: 70px;
+}
+
+.territory:hover {
+  filter: brightness(1.25);
+  transform: scale(1.06);
+  z-index: 10;
+  border-color: var(--gold);
+  box-shadow: var(--border-glow);
+}
+
+.territory.selected {
+  border-color: var(--gold-light) !important;
+  box-shadow: 0 0 14px rgba(232, 196, 74, 0.7);
+  transform: scale(1.1);
+  z-index: 20;
+}
+
+.territory.adjacent-highlight {
+  border-color: #ff9933 !important;
+  box-shadow: 0 0 10px rgba(255, 153, 51, 0.6);
+}
+
+/* Ownership colors */
+.territory.owner-player   { background: linear-gradient(135deg, var(--player-color), var(--player-light)); }
+.territory.owner-ai1      { background: linear-gradient(135deg, var(--ai1-color), #bf3333); }
+.territory.owner-ai2      { background: linear-gradient(135deg, var(--ai2-color), #8833bf); }
+.territory.owner-ai3      { background: linear-gradient(135deg, var(--ai3-color), #33a35a); }
+.territory.owner-neutral  { background: linear-gradient(135deg, var(--neutral-color), #504838); }
+
+/* Terrain overlays */
+.territory.terrain-forest::before  { content: '🌲'; font-size: 1.4rem; position: absolute; top: 2px; right: 3px; opacity: 0.55; }
+.territory.terrain-mountain::before{ content: '⛰️'; font-size: 1.2rem; position: absolute; top: 2px; right: 3px; opacity: 0.55; }
+.territory.terrain-plain::before   { content: '🌿'; font-size: 1.1rem; position: absolute; top: 2px; right: 3px; opacity: 0.4; }
+
+.territory .terr-emoji { font-size: 1.3rem; line-height: 1; }
+.territory .terr-name  { font-size: 0.52rem; color: rgba(255,255,255,0.9); line-height: 1.2; margin-top: 2px; font-weight: 600; letter-spacing: 0.3px; }
+.territory .terr-army  { font-size: 0.55rem; color: rgba(255,220,100,0.9); margin-top: 1px; }
+
+/* Capital marker */
+.territory.is-capital::after {
+  content: '🏰';
+  font-size: 0.8rem;
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ---- Side Panel ---- */
+.side-panel {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: calc(100vh - 130px);
+  padding-right: 2px;
+}
+
+.side-panel::-webkit-scrollbar { width: 5px; }
+.side-panel::-webkit-scrollbar-track { background: var(--bg-dark); }
+.side-panel::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+.panel-card {
+  background: var(--bg-card);
+  border: var(--border-gold);
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: inset 0 1px 0 rgba(201,162,39,0.12);
+}
+
+.panel-card h2 {
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--gold-dark);
+}
+
+.panel-card h3 {
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 10px 0 6px;
+}
+
+/* Resources */
+.resources-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.resource-item {
+  background: var(--bg-dark);
+  border: var(--border-gold);
+  border-radius: 5px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.res-icon  { font-size: 1rem; }
+.res-label { font-size: 0.6rem; color: var(--text-dim); flex: 1; }
+.res-value { font-size: 0.85rem; color: var(--gold-light); font-weight: 700; }
+
+.production-info {
+  margin-top: 7px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.6rem;
+}
+
+/* Army */
+.unit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+  font-size: 0.75rem;
+  border-bottom: 1px solid rgba(106, 80, 16, 0.3);
+}
+.unit-row:last-child { border-bottom: none; }
+.total-row { font-weight: 700; color: var(--gold); margin-top: 4px; }
+
+.recruit-info {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.recruit-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4px;
+}
+
+.btn-recruit {
+  background: var(--bg-dark);
+  border: var(--border-gold);
+  color: var(--text-light);
+  padding: 6px 4px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: var(--font-title);
+  font-size: 0.6rem;
+  text-align: center;
+  line-height: 1.4;
+  transition: all 0.15s;
+}
+
+.btn-recruit:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+.btn-recruit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Buildings */
+.building-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(106,80,16,0.3);
+  font-size: 0.72rem;
+}
+
+.building-row:last-child { border-bottom: none; }
+.building-row > span:first-child { flex: 1; }
+.b-effect { color: var(--text-dim); font-size: 0.62rem; min-width: 55px; text-align: center; }
+
+.btn-build {
+  background: var(--green-dark);
+  border: 1px solid var(--green);
+  color: var(--text-light);
+  padding: 4px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font-title);
+  font-size: 0.58rem;
+  text-align: center;
+  line-height: 1.3;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.btn-build:hover:not(:disabled) {
+  background: var(--green);
+  border-color: var(--green-light);
+}
+
+.btn-build:disabled, .btn-build.built {
+  opacity: 0.5;
+  cursor: default;
+  background: var(--bg-dark);
+  border-color: var(--gold-dark);
+}
+
+.btn-build.built { color: var(--gold); }
+
+/* Territory panel */
+#territory-panel h2 { font-size: 0.82rem; }
+
+#sel-territory-info {
+  font-size: 0.72rem;
+  color: var(--text-light);
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+#territory-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.btn-attack {
+  background: #6b1a1a;
+  border: 1px solid #bf3333;
+  color: #ffaaaa;
+  padding: 7px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  transition: all 0.15s;
+}
+
+.btn-attack:hover:not(:disabled) {
+  background: #8a2222;
+  border-color: #dd4444;
+}
+
+.btn-attack:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Event Log */
+.event-log {
+  max-height: 130px;
+  overflow-y: auto;
+  font-size: 0.65rem;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+.event-log::-webkit-scrollbar { width: 4px; }
+.event-log::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+.log-entry {
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(106,80,16,0.2);
+}
+
+.log-entry:last-child { border-bottom: none; }
+.log-entry.log-success { color: #7fc77f; }
+.log-entry.log-danger  { color: #e87878; }
+.log-entry.log-info    { color: #78b4e8; }
+.log-entry.log-gold    { color: var(--gold); }
+
+/* ---- Footer ---- */
+footer {
+  background: linear-gradient(0deg, #0d0800 0%, var(--bg-dark) 100%);
+  border-top: 2px solid var(--gold-dark);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.5);
+}
+
+.footer-stats {
+  display: flex;
+  gap: 20px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.btn-next-turn {
+  background: linear-gradient(180deg, #8a6c12 0%, #5a4408 100%);
+  border: 2px solid var(--gold);
+  color: var(--gold-light);
+  padding: 10px 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--font-deco);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-shadow: 1px 1px 3px #000;
+  transition: all 0.2s;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.btn-next-turn:hover {
+  background: linear-gradient(180deg, #c9a227 0%, #8a6c12 100%);
+  box-shadow: 0 4px 15px rgba(201,162,39,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  transform: translateY(-1px);
+}
+
+.btn-next-turn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+/* ---- Modal ---- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 40px 60px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(201,162,39,0.3), 0 20px 60px rgba(0,0,0,0.8);
+  max-width: 500px;
+}
+
+.modal-content h2 {
+  font-family: var(--font-deco);
+  font-size: 2rem;
+  color: var(--gold-light);
+  margin-bottom: 16px;
+  text-shadow: 0 0 20px rgba(201,162,39,0.5);
+}
+
+.modal-content p {
+  color: var(--text-light);
+  font-size: 1rem;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.log-entry { animation: fadeIn 0.3s ease; }
+
+@keyframes pulse-gold {
+  0%   { box-shadow: 0 0 8px rgba(201,162,39,0.3); }
+  50%  { box-shadow: 0 0 20px rgba(201,162,39,0.7); }
+  100% { box-shadow: 0 0 8px rgba(201,162,39,0.3); }
+}
+
+.territory.owner-player.is-capital {
+  animation: pulse-gold 3s infinite;
+}
+
+/* ---- Scrollbar global ---- */
+html::-webkit-scrollbar { width: 7px; }
+html::-webkit-scrollbar-track { background: var(--bg-darkest); }
+html::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
