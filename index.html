@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reinos Medievais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1 class="game-title">⚔️ Reinos Medievais ⚔️</h1>
+    <div class="header-info">
+      <span id="turn-counter">Turno: 1</span>
+      <span id="player-title">🤴 Barão</span>
+    </div>
+  </header>
+
+  <main class="game-layout">
+    <!-- Mapa central -->
+    <section class="map-section">
+      <div id="map-grid" class="map-grid"></div>
+    </section>
+
+    <!-- Painel lateral -->
+    <aside class="side-panel">
+
+      <!-- Recursos -->
+      <div class="panel-card" id="resources-panel">
+        <h2>🏰 Recursos</h2>
+        <div class="resources-grid">
+          <div class="resource-item"><span class="res-icon">💰</span><span class="res-label">Ouro</span><span id="res-gold" class="res-value">100</span></div>
+          <div class="resource-item"><span class="res-icon">🌾</span><span class="res-label">Comida</span><span id="res-food" class="res-value">80</span></div>
+          <div class="resource-item"><span class="res-icon">🪵</span><span class="res-label">Madeira</span><span id="res-wood" class="res-value">60</span></div>
+          <div class="resource-item"><span class="res-icon">🪨</span><span class="res-label">Pedra</span><span id="res-stone" class="res-value">40</span></div>
+        </div>
+        <div class="production-info">
+          <small id="production-text">Produção/turno: +10💰 +8🌾 +5🪵 +3🪨</small>
+        </div>
+      </div>
+
+      <!-- Exército -->
+      <div class="panel-card" id="army-panel">
+        <h2>⚔️ Exército</h2>
+        <div id="army-counts">
+          <div class="unit-row"><span>🗡️ Soldados</span><span id="unit-soldiers">0</span></div>
+          <div class="unit-row"><span>🏹 Arqueiros</span><span id="unit-archers">0</span></div>
+          <div class="unit-row"><span>🐴 Cavaleiros</span><span id="unit-knights">0</span></div>
+          <div class="unit-row total-row"><span>Força Total</span><span id="army-power">0</span></div>
+        </div>
+        <h3>Recrutar</h3>
+        <div id="recruit-slots-info" class="recruit-info">Slots: <span id="recruit-slots">1</span></div>
+        <div class="recruit-buttons">
+          <button class="btn-recruit" onclick="game.recruitUnit('soldier')" title="20💰 + 10🌾">🗡️ Soldado<br><small>20💰 10🌾</small></button>
+          <button class="btn-recruit" onclick="game.recruitUnit('archer')" title="25💰 + 8🌾">🏹 Arqueiro<br><small>25💰 8🌾</small></button>
+          <button class="btn-recruit" onclick="game.recruitUnit('knight')" title="50💰 + 20🌾">🐴 Cavaleiro<br><small>50💰 20🌾</small></button>
+        </div>
+      </div>
+
+      <!-- Construções -->
+      <div class="panel-card" id="buildings-panel">
+        <h2>🔨 Construções</h2>
+        <div id="buildings-list">
+          <div class="building-row" id="b-farm">
+            <span>🌾 Fazenda</span>
+            <span class="b-effect">+5🌾/turno</span>
+            <button class="btn-build" onclick="game.buildBuilding('farm')" title="50🪵">Construir<br><small>50🪵</small></button>
+          </div>
+          <div class="building-row" id="b-barracks">
+            <span>⚔️ Quartel</span>
+            <span class="b-effect">+1 slot</span>
+            <button class="btn-build" onclick="game.buildBuilding('barracks')" title="60🪨 + 40💰">Construir<br><small>60🪨 40💰</small></button>
+          </div>
+          <div class="building-row" id="b-wall">
+            <span>🧱 Muralha</span>
+            <span class="b-effect">+20 def</span>
+            <button class="btn-build" onclick="game.buildBuilding('wall')" title="80🪨">Construir<br><small>80🪨</small></button>
+          </div>
+          <div class="building-row" id="b-market">
+            <span>🏪 Mercado</span>
+            <span class="b-effect">+8💰/turno</span>
+            <button class="btn-build" onclick="game.buildBuilding('market')" title="50🪵 + 30🪨">Construir<br><small>50🪵 30🪨</small></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Território selecionado -->
+      <div class="panel-card" id="territory-panel" style="display:none;">
+        <h2 id="sel-territory-name">Território</h2>
+        <div id="sel-territory-info"></div>
+        <div id="territory-actions"></div>
+      </div>
+
+      <!-- Log de eventos -->
+      <div class="panel-card" id="log-panel">
+        <h2>📜 Eventos</h2>
+        <div id="event-log" class="event-log"></div>
+      </div>
+
+    </aside>
+  </main>
+
+  <footer>
+    <div class="footer-stats">
+      <span>Territórios: <span id="territory-count">1</span></span>
+      <span>Inimigos derrotados: <span id="enemies-defeated">0</span></span>
+    </div>
+    <button id="btn-next-turn" class="btn-next-turn" onclick="game.nextTurn()">
+      ⚔️ Próximo Turno ⚔️
+    </button>
+    <div class="footer-stats">
+      <span id="game-status">Conquiste o reino!</span>
+    </div>
+  </footer>
+
+  <!-- Modal de vitória/derrota -->
+  <div id="game-modal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn-next-turn" onclick="location.reload()">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
